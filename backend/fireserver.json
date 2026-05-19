@@ -1,0 +1,35 @@
+{
+  "devices": {
+    "fire001": {
+      "lat": 17.385,
+      "lng": 78.4867,
+      "lastSeen": 1763329824712,
+      "note": "Simulated device",
+      "battery": 87,
+      "wifiRssi": -59,
+      "latest": {
+        "temp": 45,
+        "flame": 0,
+        "ts": 1764000023123
+      }
+    }
+  },
+  "commands": {
+    "fire001": {
+      "latest": {
+        "command": "PUMP_OFF",
+        "by": "import",
+        "ts": 1764000028890
+      }
+    }
+  },
+  "readings": {
+    "fire001": {
+      "1764000023123": {
+        "temp": 45,
+        "flame": 0,
+        "ts": 1764000023123
+      }
+    }
+  }
+}

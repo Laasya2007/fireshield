@@ -1,0 +1,222 @@
+/* ===========================================
+   GLOBAL DARK THEME + BIG FONT
+=========================================== */
+
+:root {
+  --accent-1: #ff7a59;   /* coral */
+  --accent-2: #ffd166;   /* yellow */
+  --accent-3: #4cc9f0;   /* sky blue */
+  --accent-4: #ff4d6d;   /* red-pink */
+  --bg: #0b1220;
+  --card: #111a2c;
+  --muted: #98a0b3;
+  --radius: 14px;
+}
+
+/* base */
+html, body {
+  background: linear-gradient(180deg, #071121 0%, #050d19 100%);
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #e7edf7;
+  font-size: 20px !important;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* typography */
+h1, h2, h3, h4, .h4 {
+  font-size: 34px !important;
+  font-weight: 900;
+  text-align: left; /* prefer left on dashboard */
+  color: var(--accent-2);
+  margin-bottom: 14px;
+}
+
+h2.section {
+  text-align: left;
+  margin-top: 8px;
+}
+
+/* generic text */
+p, div, span, label {
+  font-size: 20px !important;
+}
+
+/* ===========================
+   Buttons
+   =========================== */
+.btn {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 18px !important;
+  transition: transform .08s ease, box-shadow .12s ease, opacity .12s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: linear-gradient(90deg,var(--accent-1), #ff5b6b);
+  color: white;
+  box-shadow: 0 8px 22px rgba(255,90,80,0.14);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 30px rgba(255,90,80,0.2);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-2);
+  border: 2px solid rgba(255,255,255,0.12);
+}
+
+.btn.sm {
+  font-size: 16px !important;
+  padding: 8px 14px;
+}
+
+/* ===========================
+   Inputs
+   =========================== */
+input, select, textarea {
+  padding: 12px 16px !important;
+  font-size: 18px !important;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  color: white;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-3);
+}
+
+/* ===========================
+   Header
+   =========================== */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header .brand {
+  font-weight: 900;
+  font-size: 26px;
+  color: white;
+}
+
+.header .controls {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 18px;
+}
+
+/* ===========================
+   Layout
+   =========================== */
+.page-container {
+  padding: 22px;
+  max-width: 1400px;
+  margin: 18px auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  gap: 22px;
+}
+
+.grid-left, .grid-right {
+  background: rgba(255,255,255,0.02);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(3,6,12,0.5);
+}
+
+/* ===========================
+   Map wrapper
+   =========================== */
+.map-wrapper {
+  height: 320px;
+  border: 2px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+  border-radius: 14px;
+  position: relative;
+}
+
+/* leaflet search bar (keeps your styles) */
+.leaflet-control .geosearch { box-shadow: 0 8px 20px rgba(0,0,0,0.18) !important; border-radius: 12px !important; overflow: hidden; }
+.leaflet-control .geosearch .geosearch-input { padding: 12px 16px !important; font-size: 18px !important; font-weight: 800 !important; color: #111 !important; background: white !important; border: none !important; width: 320px !important; max-width: calc(100vw - 60px);}
+.leaflet-control .geosearch__results { background: white !important; color: #111 !important; border-radius: 10px !important; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+.leaflet-popup-content, .leaflet-tooltip { color: #111 !important; font-weight: 700; }
+
+/* GPS pulse */
+.leaflet-div-icon .pulse { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-3); position: relative;}
+.leaflet-div-icon .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: pulse 1.8s infinite ease-out; background: rgba(76,201,240,0.25);}
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 80% { transform: scale(2.6); opacity: 0; } }
+
+/* ===========================
+   Device cards
+   =========================== */
+.device-list { margin-top: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+.device-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 6px solid var(--accent-3);
+  transition: box-shadow .12s, transform .08s, border-color .12s;
+}
+.device-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.5); transform: translateY(-4px); }
+
+.device-card.alert {
+  border-left-color: var(--accent-4) !important;
+  box-shadow: 0 10px 40px rgba(255,77,109,0.08);
+}
+
+.device-id { font-size: 28px !important; font-weight: 900; color: white; }
+.device-meta { font-size: 16px; color: var(--muted); margin-top: 6px; }
+
+/* sensor readings */
+.readings { display: flex; gap: 12px; align-items: center; }
+.reading { font-size: 24px !important; font-weight: 900; padding: 10px 18px; border-radius: 12px; min-width: 120px; text-align: center; color: #041024; box-shadow: inset 0 -6px 18px rgba(0,0,0,0.08); }
+
+.reading.temp { background: linear-gradient(90deg, #ffd166, #ff7a59); color: #241102; }
+.reading.flame { background: linear-gradient(90deg, #ff9a9e, #ff4d6d); color: #2b0404; }
+.reading.batt { background: linear-gradient(90deg, #a8ff78, #4cd476); color: #07250e; }
+
+/* small actions */
+.device-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.device-actions .btn.sm { background: rgba(255,255,255,0.03); color: var(--accent-2); border: 1px solid rgba(255,255,255,0.04); }
+
+/* charts area */
+.charts-card { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.015); }
+
+/* muted helper text */
+.helper { color: var(--muted); }
+
+/* responsive */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .map-wrapper { height: 300px; }
+  body { font-size: 18px !important; }
+}
